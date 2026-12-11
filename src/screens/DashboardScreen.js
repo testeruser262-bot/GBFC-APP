@@ -226,15 +226,6 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
               Here's what's happening with your club.
             </Text>
           </View>
-
-          <TouchableOpacity
-            style={styles.notificationButton}
-            activeOpacity={0.7}
-          >
-            <Bell size={20} color={COLORS.navy} />
-
-            <View style={styles.notificationDot} />
-          </TouchableOpacity>
         </View>
 
         {/* =========================================
@@ -649,29 +640,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.secondary,
     marginTop: 5,
-  },
-
-  notificationButton: {
-    width: 43,
-    height: 43,
-    borderRadius: 14,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  notificationDot: {
-    position: 'absolute',
-    top: 9,
-    right: 10,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#EF4444',
-    borderWidth: 1.5,
-    borderColor: COLORS.white,
   },
 
   // COMPACT FINANCIAL CARD

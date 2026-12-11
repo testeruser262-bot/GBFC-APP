@@ -6,12 +6,7 @@ import {
   StyleSheet,
   Platform,
 } from 'react-native';
-import {
-  LayoutGrid,
-  Users,
-  Shirt,
-  CreditCard,
-} from 'lucide-react-native';
+import { LayoutGrid, Users, Shirt, CreditCard } from 'lucide-react-native';
 
 const PRIMARY_BLUE = '#1D5BD6';
 const ACTIVE_PILL_BG = '#EBF2FD'; // Light blue capsule
@@ -35,10 +30,10 @@ const DEFAULT_TABS = [
     Icon: Shirt,
   },
   {
-    key: 'Payments',
+    key: 'Dashboard',
     label: 'Payments',
     Icon: CreditCard,
-    badge: '5', // Red notification badge
+    badge: '5',
   },
 ];
 
@@ -57,7 +52,7 @@ export default function BottomNavBar({
 
   const resolvedActiveTab = activeTab || currentRouteName || 'Dashboard';
 
-  const handlePress = (tab) => {
+  const handlePress = tab => {
     if (onSelectTab) {
       onSelectTab(tab.key);
     }
@@ -69,7 +64,7 @@ export default function BottomNavBar({
   return (
     <View style={styles.floatingWrapper} pointerEvents="box-none">
       <View style={styles.floatingBar}>
-        {tabs.map((tab) => {
+        {tabs.map(tab => {
           const isActive =
             resolvedActiveTab === tab.key || resolvedActiveTab === tab.label;
           const { Icon, badge } = tab;
