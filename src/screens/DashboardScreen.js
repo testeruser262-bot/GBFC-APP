@@ -152,13 +152,13 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
   // ====================================================
 
   const upcomingProgram = {
-    date: 'DEC 12, 2026',
-    time: '09:00 AM',
-    venue: 'North Field Complex',
-    title: 'Winter Youth Soccer 2026',
-    joined: 38,
-    total: 45,
-    price: '$150 / player',
+    date: '09 Nov 2026 - 21 Dec 2026',
+    category: 'Camp',
+    venue: 'GBSC',
+    title: 'Skills And Drills',
+    joined: 10,
+    total: 10,
+    price: '$100 / player',
   };
 
   // ====================================================
@@ -168,30 +168,30 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
   const payments = [
     {
       id: '1',
-      initials: 'LV',
-      name: 'Liam Vance',
-      program: 'Winter Soccer',
-      date: 'Today, 10:24 AM',
-      amount: '$150.00',
+      initials: 'LS',
+      name: 'Lucas Sansom',
+      program: 'GBFC 2010 Boys',
+      date: '10-12-2026',
+      amount: '$386.25',
       paid: true,
     },
     {
       id: '2',
-      initials: 'SM',
-      name: 'Sarah Miller',
-      program: 'Winter Soccer',
-      date: 'Yesterday',
-      amount: '$150.00',
+      initials: 'LV',
+      name: 'Logan Vallet',
+      program: 'GBFC 2010 Boys',
+      date: '10-12-2026',
+      amount: '$1,854.00',
       paid: true,
     },
     {
       id: '3',
-      initials: 'NB',
-      name: 'Noah Brooks',
-      program: 'U-14 Stars Fee',
-      date: 'Due Dec 10',
-      amount: '$95.00',
-      paid: false,
+      initials: 'EB',
+      name: 'Elliot Bronson',
+      program: 'GBFC 2026 2027 season',
+      date: '09-12-2026',
+      amount: '$51.50',
+      paid: true,
     },
   ];
 
@@ -233,10 +233,13 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
         ========================================= */}
 
         <View style={styles.financialCard}>
+          <View style={styles.heroGlowTop} />
+          <View style={styles.heroGlowBottom} />
+
           <View style={styles.financialHeader}>
             <View style={styles.financialHeaderLeft}>
               <View style={styles.financialIcon}>
-                <Wallet size={16} color="#FFFFFF" />
+                <Wallet size={15} color="#93C5FD" />
               </View>
 
               <Text style={styles.financialHeaderText}>FINANCIAL OVERVIEW</Text>
@@ -245,7 +248,7 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
             <View style={styles.monthBadge}>
               <Text style={styles.monthBadgeText}>This Season</Text>
 
-              <ChevronRight size={13} color="#FFFFFF" />
+              <ChevronRight size={13} color="#DBEAFE" />
             </View>
           </View>
 
@@ -256,7 +259,7 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
               <Text style={styles.collectedAmount}>$48,250</Text>
 
               <View style={styles.growthRow}>
-                <TrendingUp size={12} color="#6EE7B7" />
+                <TrendingUp size={12} color="#34D399" />
 
                 <Text style={styles.growthText}>+8.2% vs last month</Text>
               </View>
@@ -264,42 +267,42 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
 
             {/* COLLECTION PROGRESS */}
 
-            <View style={styles.progressCircleContainer}>
-              <Svg width={68} height={68} viewBox="0 0 68 68">
-                <Circle
-                  cx="34"
-                  cy="34"
-                  r="28"
-                  stroke="rgba(255,255,255,0.15)"
-                  strokeWidth="6"
-                  fill="none"
-                />
+            <View style={styles.progressCircleRing}>
+              <View style={styles.progressCircleContainer}>
+                <Svg width={68} height={68} viewBox="0 0 68 68">
+                  <Circle
+                    cx="34"
+                    cy="34"
+                    r="28"
+                    stroke="rgba(147, 197, 253, 0.18)"
+                    strokeWidth="6"
+                    fill="none"
+                  />
 
-                <Circle
-                  cx="34"
-                  cy="34"
-                  r="28"
-                  stroke="#34D399"
-                  strokeWidth="6"
-                  fill="none"
-                  strokeDasharray="139 176"
-                  strokeLinecap="round"
-                  rotation="-90"
-                  origin="34, 34"
-                />
-              </Svg>
+                  <Circle
+                    cx="34"
+                    cy="34"
+                    r="28"
+                    stroke="#34D399"
+                    strokeWidth="6"
+                    fill="none"
+                    strokeDasharray="139 176"
+                    strokeLinecap="round"
+                    rotation="-90"
+                    origin="34, 34"
+                  />
+                </Svg>
 
-              <View style={styles.circleTextContainer}>
-                <Text style={styles.circlePercentage}>79%</Text>
+                <View style={styles.circleTextContainer}>
+                  <Text style={styles.circlePercentage}>79%</Text>
 
-                <Text style={styles.circleSubText}>Collected</Text>
+                  <Text style={styles.circleSubText}>Collected</Text>
+                </View>
               </View>
             </View>
           </View>
 
           {/* FINANCIAL FOOTER */}
-
-          <View style={styles.financialDivider} />
 
           <View style={styles.financialFooter}>
             <View style={styles.financialMetric}>
@@ -441,7 +444,7 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
             <View style={styles.programTag}>
               <Calendar size={13} color={COLORS.blue} />
 
-              <Text style={styles.programTagText}>UPCOMING EVENT</Text>
+              <Text style={styles.programTagText}>UPCOMING PROGRAM</Text>
             </View>
 
             <ArrowUpRight size={18} color={COLORS.blue} />
@@ -457,9 +460,11 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
             </View>
 
             <View style={styles.programInfoItem}>
-              <Clock size={14} color={COLORS.secondary} />
+              <Trophy size={14} color={COLORS.secondary} />
 
-              <Text style={styles.programInfoText}>{upcomingProgram.time}</Text>
+              <Text style={styles.programInfoText}>
+                {upcomingProgram.category}
+              </Text>
             </View>
 
             <View style={styles.programInfoItem}>
@@ -475,10 +480,10 @@ export default function DashboardScreen({ navigation, onOpenSidebar }) {
 
           <View style={styles.programFooter}>
             <View>
-              <Text style={styles.joinedText}>Registration Progress</Text>
+              <Text style={styles.joinedText}>Registered Players</Text>
 
               <Text style={styles.joinedCount}>
-                {upcomingProgram.joined} of {upcomingProgram.total} players
+                {upcomingProgram.joined} Total Players
               </Text>
             </View>
 
@@ -645,20 +650,42 @@ const styles = StyleSheet.create({
   // COMPACT FINANCIAL CARD
 
   financialCard: {
-    backgroundColor: COLORS.navy,
-    borderRadius: 18,
-    padding: 15,
+    backgroundColor: '#102B4C',
+    borderRadius: 22,
+    padding: 18,
     marginBottom: 23,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.16)',
 
-    shadowColor: COLORS.navyDeep,
+    shadowColor: '#102B4C',
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 8,
     },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 5,
+    shadowOpacity: 0.18,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+
+  heroGlowTop: {
+    position: 'absolute',
+    top: -45,
+    right: -35,
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    backgroundColor: 'rgba(37, 99, 235, 0.24)',
+  },
+
+  heroGlowBottom: {
+    position: 'absolute',
+    bottom: -55,
+    left: -30,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
+    backgroundColor: 'rgba(59, 130, 246, 0.12)',
   },
 
   financialHeader: {
@@ -678,32 +705,36 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 9,
-    backgroundColor: 'rgba(255,255,255,0.13)',
+    backgroundColor: 'rgba(59, 130, 246, 0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.25)',
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   financialHeaderText: {
-    color: '#E2EAF5',
+    color: '#DBEAFE',
     fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 0.8,
   },
 
   monthBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(59, 130, 246, 0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.25)',
     paddingHorizontal: 9,
-    paddingVertical: 6,
+    paddingVertical: 5,
     borderRadius: 8,
     gap: 3,
   },
 
   monthBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '600',
+    color: '#DBEAFE',
+    fontSize: 10,
+    fontWeight: '700',
   },
 
   financialMainRow: {
@@ -713,14 +744,14 @@ const styles = StyleSheet.create({
   },
 
   financialLabel: {
-    color: '#B8C9DE',
-    fontSize: 9,
+    color: '#CBD5E1',
+    fontSize: 9.5,
     fontWeight: '700',
     letterSpacing: 1,
   },
 
   collectedAmount: {
-    fontSize: 29,
+    fontSize: 30,
     fontWeight: '900',
     color: '#FFFFFF',
     marginTop: 4,
@@ -731,14 +762,30 @@ const styles = StyleSheet.create({
   growthRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(52, 211, 153, 0.25)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 20,
     gap: 5,
-    marginTop: 6,
+    marginTop: 8,
   },
 
   growthText: {
-    color: '#6EE7B7',
+    color: '#A7F3D0',
     fontSize: 10,
     fontWeight: '700',
+  },
+
+  progressCircleRing: {
+    padding: 4,
+    borderRadius: 40,
+    backgroundColor: 'rgba(147, 197, 253, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.28)',
+    marginLeft: 8,
   },
 
   progressCircleContainer: {
@@ -746,7 +793,6 @@ const styles = StyleSheet.create({
     height: 68,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 8,
   },
 
   circleTextContainer: {
@@ -762,19 +808,21 @@ const styles = StyleSheet.create({
   },
 
   circleSubText: {
-    color: '#B8C9DE',
+    color: '#CBD5E1',
     fontSize: 8,
-  },
-
-  financialDivider: {
-    height: 1,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    marginVertical: 12,
+    fontWeight: '600',
   },
 
   financialFooter: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 13,
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    marginTop: 16,
   },
 
   financialMetric: {
@@ -782,31 +830,31 @@ const styles = StyleSheet.create({
   },
 
   metricLabel: {
-    color: '#B8C9DE',
-    fontSize: 10,
+    color: '#CBD5E1',
+    fontSize: 10.5,
     fontWeight: '500',
     marginBottom: 4,
   },
 
   metricValue: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
 
   pendingAmount: {
     color: '#FBBF24',
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
 
   metricSeparator: {
     width: 1,
-    height: 30,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    marginHorizontal: 13,
+    height: 28,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    marginHorizontal: 14,
   },
 
   // SECTION HEADERS

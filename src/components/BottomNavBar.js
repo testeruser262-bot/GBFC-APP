@@ -1,15 +1,12 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Platform,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { LayoutGrid, Users, Shirt, CreditCard } from 'lucide-react-native';
 
 const PRIMARY_BLUE = '#1D5BD6';
-const ACTIVE_PILL_BG = '#EBF2FD'; // Light blue capsule
+const ACTIVE_PILL_BG = '#EBF2FD';
 const INACTIVE_COLOR = '#6B7280';
 const BORDER_COLOR = '#E4EBF4';
 
@@ -30,7 +27,6 @@ const DEFAULT_TABS = [
     Icon: Shirt,
   },
   {
-    key: 'Dashboard',
     label: 'Payments',
     Icon: CreditCard,
     badge: '5',
@@ -43,45 +39,74 @@ export default function BottomNavBar({
   onSelectTab,
   navigation,
 }) {
+  const insets = useSafeAreaInsets();
+
   const currentRouteName = (() => {
     const state = navigation?.getState?.();
+
     if (!state?.routes?.length) return null;
+
     const route = state.routes[state.index ?? 0];
+
     return route?.name || null;
   })();
 
   const resolvedActiveTab = activeTab || currentRouteName || 'Dashboard';
 
   const handlePress = tab => {
+    // Check whether tab key exists
+    if (typeof tab.key !== 'string' || !tab.key.trim()) {
+      return;
+    }
+
     if (onSelectTab) {
       onSelectTab(tab.key);
     }
+
     if (navigation?.navigate) {
       navigation.navigate(tab.key);
     }
   };
 
   return (
-    <View style={styles.floatingWrapper} pointerEvents="box-none">
+    <View
+      style={[
+        styles.floatingWrapper,
+        {
+          bottom: Math.max(insets.bottom, 10) + 8,
+        },
+      ]}
+      pointerEvents="box-none"
+    >
       <View style={styles.floatingBar}>
-        {tabs.map(tab => {
+        {tabs.map((tab, index) => {
+          const hasValidKey =
+            typeof tab.key === 'string' && tab.key.trim().length > 0;
+
           const isActive =
-            resolvedActiveTab === tab.key || resolvedActiveTab === tab.label;
+            hasValidKey &&
+            (resolvedActiveTab === tab.key || resolvedActiveTab === tab.label);
+
           const { Icon, badge } = tab;
 
           return (
             <TouchableOpacity
-              key={tab.key}
+              key={`${tab.key || tab.label}-${index}`}
               style={styles.tabItem}
               onPress={() => handlePress(tab)}
+              disabled={!hasValidKey}
               activeOpacity={0.72}
               accessibilityRole="button"
-              accessibilityState={{ selected: isActive }}
+              accessibilityState={{
+                selected: isActive,
+                disabled: !hasValidKey,
+              }}
             >
               <View
                 style={[
                   styles.tabContent,
                   isActive && styles.activeCapsulePill,
+                  !hasValidKey && styles.disabledTab,
                 ]}
               >
                 <View style={styles.iconContainer}>
@@ -119,34 +144,42 @@ export default function BottomNavBar({
 const styles = StyleSheet.create({
   floatingWrapper: {
     position: 'absolute',
-    bottom: Platform.OS === 'ios' ? 24 : 14,
     left: 14,
     right: 14,
     backgroundColor: 'transparent',
     alignItems: 'center',
+    zIndex: 999,
+    elevation: 10,
   },
+
   floatingBar: {
     width: '100%',
     height: 64,
     borderRadius: 26,
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
+    backgroundColor: 'rgba(255, 255, 255, 0.97)',
     borderWidth: 1,
     borderColor: BORDER_COLOR,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
     paddingHorizontal: 8,
+
     shadowColor: '#0C2340',
-    shadowOffset: { width: 0, height: 6 },
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
     shadowOpacity: 0.12,
     shadowRadius: 14,
     elevation: 8,
   },
+
   tabItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   tabContent: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -154,11 +187,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 20,
   },
+
   activeCapsulePill: {
     backgroundColor: ACTIVE_PILL_BG,
     paddingHorizontal: 16,
     paddingVertical: 5,
   },
+
+  disabledTab: {
+    opacity: 0.65,
+  },
+
   iconContainer: {
     position: 'relative',
     width: 22,
@@ -167,6 +206,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 2,
   },
+
   badgeContainer: {
     position: 'absolute',
     top: -5,
@@ -181,21 +221,25 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#FFFFFF',
   },
+
   badgeText: {
     color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
     lineHeight: 11,
   },
+
   tabLabel: {
     fontSize: 10.5,
     marginTop: 2,
     letterSpacing: 0.1,
   },
+
   tabLabelInactive: {
     color: INACTIVE_COLOR,
     fontWeight: '500',
   },
+
   tabLabelActive: {
     color: PRIMARY_BLUE,
     fontWeight: '800',

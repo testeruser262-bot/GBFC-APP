@@ -20,9 +20,6 @@ import {
   Building2,
   Check,
   LogOut,
-  ChevronRight,
-  Pencil,
-  LockKeyhole,
 } from 'lucide-react-native';
 
 import AppHeader from '../components/AppHeader';
@@ -49,10 +46,10 @@ export default function EditAdminProfileScreen({
   onOpenSidebar,
   onLogout,
 }) {
-  const [fullName, setFullName] = useState('Alex Morgan');
+  const [fullName, setFullName] = useState('Admin');
   const [roleTitle, setRoleTitle] = useState('Club Administrator');
-  const [organization, setOrganization] = useState('GBSC Youth Sports');
-  const [email, setEmail] = useState('admin@gbscsports.org');
+  const [organization, setOrganization] = useState('GBFC');
+  const [email, setEmail] = useState('admin@gmail.com');
   const [phone, setPhone] = useState('+1 (555) 234-5678');
   const [saving, setSaving] = useState(false);
 
@@ -67,7 +64,7 @@ export default function EditAdminProfileScreen({
     if (!fullName.trim() || !email.trim()) {
       Alert.alert(
         'Missing Details',
-        'Please enter both name and email address.'
+        'Please enter both name and email address.',
       );
       return;
     }
@@ -77,16 +74,12 @@ export default function EditAdminProfileScreen({
     setTimeout(() => {
       setSaving(false);
 
-      Alert.alert(
-        'Profile Updated',
-        'Admin profile details have been saved.',
-        [
-          {
-            text: 'OK',
-            onPress: () => navigation?.goBack?.(),
-          },
-        ]
-      );
+      Alert.alert('Profile Updated', 'Admin profile details have been saved.', [
+        {
+          text: 'OK',
+          onPress: () => navigation?.goBack?.(),
+        },
+      ]);
     }, 300);
   };
 
@@ -112,7 +105,7 @@ export default function EditAdminProfileScreen({
             }
           },
         },
-      ]
+      ],
     );
   };
 
@@ -148,10 +141,7 @@ export default function EditAdminProfileScreen({
 
   return (
     <View style={styles.screen}>
-      <StatusBar
-        backgroundColor={COLORS.white}
-        barStyle="dark-content"
-      />
+      <StatusBar backgroundColor={COLORS.white} barStyle="dark-content" />
 
       <AppHeader
         title="My Profile"
@@ -169,61 +159,67 @@ export default function EditAdminProfileScreen({
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-
           {/* PROFILE HERO */}
 
           <View style={styles.profileHero}>
+            <View style={styles.heroGlowTop} />
+            <View style={styles.heroGlowBottom} />
+
             <View style={styles.heroTop}>
               <View style={styles.avatarWrapper}>
-                <View style={styles.avatar}>
-                  <Text style={styles.avatarText}>
-                    {initials || 'AD'}
-                  </Text>
+                <View style={styles.avatarRing}>
+                  <View style={styles.avatar}>
+                    <Text style={styles.avatarText}>{initials || 'AD'}</Text>
+                  </View>
                 </View>
 
                 <View style={styles.verifiedBadge}>
-                  <Check size={12} color={COLORS.white} strokeWidth={3} />
+                  <Check size={11} color={COLORS.white} strokeWidth={3.2} />
                 </View>
               </View>
 
               <View style={styles.profileDetails}>
-                <View style={styles.adminBadge}>
-                  <ShieldCheck
-                    size={13}
-                    color="#BFDBFE"
-                  />
-                  <Text style={styles.adminBadgeText}>
-                    ADMINISTRATOR
-                  </Text>
+                <View style={styles.badgeRow}>
+                  <View style={styles.adminBadge}>
+                    <ShieldCheck size={12} color="#93C5FD" strokeWidth={2.3} />
+                    <Text style={styles.adminBadgeText}>ADMINISTRATOR</Text>
+                  </View>
+
+                  <View style={styles.accountStatus}>
+                    <View style={styles.statusDot} />
+                    <Text style={styles.statusText}>Active</Text>
+                  </View>
                 </View>
 
-                <Text style={styles.profileName}>
+                <Text style={styles.profileName} numberOfLines={1}>
                   {fullName || 'Admin User'}
                 </Text>
 
-                <Text style={styles.profileRole}>
+                <Text style={styles.profileRole} numberOfLines={1}>
                   {roleTitle || 'Club Administrator'}
                 </Text>
               </View>
-
-              <View style={styles.editIcon}>
-                <Pencil size={15} color={COLORS.white} />
-              </View>
             </View>
 
-            <View style={styles.heroDivider} />
-
-            <View style={styles.heroFooter}>
-              <View style={styles.heroFooterItem}>
-                <Building2 size={15} color="#BFDBFE" />
-                <Text style={styles.heroFooterText}>
+            <View style={styles.heroMetaBar}>
+              <View style={styles.heroMetaItem}>
+                <View style={styles.heroMetaIcon}>
+                  <Building2 size={13} color="#93C5FD" />
+                </View>
+                <Text style={styles.heroMetaText} numberOfLines={1}>
                   {organization || 'Your Organization'}
                 </Text>
               </View>
 
-              <View style={styles.accountStatus}>
-                <View style={styles.statusDot} />
-                <Text style={styles.statusText}>Active Account</Text>
+              <View style={styles.heroMetaDivider} />
+
+              <View style={styles.heroMetaItem}>
+                <View style={styles.heroMetaIcon}>
+                  <Mail size={13} color="#93C5FD" />
+                </View>
+                <Text style={styles.heroMetaText} numberOfLines={1}>
+                  {email || 'admin@gbfc.org'}
+                </Text>
               </View>
             </View>
           </View>
@@ -232,9 +228,7 @@ export default function EditAdminProfileScreen({
 
           <View style={styles.sectionIntro}>
             <View>
-              <Text style={styles.pageHeading}>
-                Account Information
-              </Text>
+              <Text style={styles.pageHeading}>Account Information</Text>
               <Text style={styles.pageSubheading}>
                 Manage your personal and contact details
               </Text>
@@ -250,9 +244,7 @@ export default function EditAdminProfileScreen({
               </View>
 
               <View style={styles.cardHeadingWrap}>
-                <Text style={styles.cardTitle}>
-                  Personal Information
-                </Text>
+                <Text style={styles.cardTitle}>Personal Information</Text>
                 <Text style={styles.cardSubtitle}>
                   Your basic profile details
                 </Text>
@@ -295,9 +287,7 @@ export default function EditAdminProfileScreen({
               </View>
 
               <View style={styles.cardHeadingWrap}>
-                <Text style={styles.cardTitle}>
-                  Contact Information
-                </Text>
+                <Text style={styles.cardTitle}>Contact Information</Text>
                 <Text style={styles.cardSubtitle}>
                   Update your contact details
                 </Text>
@@ -326,32 +316,10 @@ export default function EditAdminProfileScreen({
             />
           </View>
 
-          {/* SECURITY INFORMATION */}
-
-          <View style={styles.securityCard}>
-            <View style={styles.securityIcon}>
-              <LockKeyhole size={19} color={COLORS.blue} />
-            </View>
-
-            <View style={styles.securityTextWrap}>
-              <Text style={styles.securityTitle}>
-                Account Security
-              </Text>
-              <Text style={styles.securitySubtitle}>
-                Keep your account information up to date.
-              </Text>
-            </View>
-
-            <ChevronRight size={19} color={COLORS.muted} />
-          </View>
-
           {/* SAVE BUTTON */}
 
           <TouchableOpacity
-            style={[
-              styles.saveButton,
-              saving && { opacity: 0.7 },
-            ]}
+            style={[styles.saveButton, saving && { opacity: 0.7 }]}
             onPress={handleSave}
             disabled={saving}
             activeOpacity={0.85}
@@ -376,20 +344,14 @@ export default function EditAdminProfileScreen({
           >
             <LogOut size={18} color={COLORS.red} />
 
-            <Text style={styles.logoutText}>
-              Log Out of Account
-            </Text>
+            <Text style={styles.logoutText}>Log Out of Account</Text>
           </TouchableOpacity>
 
           <View style={styles.bottomSpace} />
-
         </ScrollView>
       </KeyboardAvoidingView>
 
-      <BottomNavBar
-        activeTab="Dashboard"
-        navigation={navigation}
-      />
+      <BottomNavBar activeTab="Dashboard" navigation={navigation} />
     </View>
   );
 }
@@ -409,11 +371,38 @@ const styles = StyleSheet.create({
   // PROFILE HERO
 
   profileHero: {
-    backgroundColor: COLORS.navy,
-    borderRadius: 20,
+    backgroundColor: COLORS.navyDark,
+    borderRadius: 22,
     padding: 18,
-    marginBottom: 25,
+    marginBottom: 24,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.16)',
+    shadowColor: COLORS.navyDark,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.18,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+
+  heroGlowTop: {
+    position: 'absolute',
+    top: -45,
+    right: -35,
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    backgroundColor: 'rgba(37, 99, 235, 0.24)',
+  },
+
+  heroGlowBottom: {
+    position: 'absolute',
+    bottom: -55,
+    left: -30,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
+    backgroundColor: 'rgba(59, 130, 246, 0.12)',
   },
 
   heroTop: {
@@ -423,54 +412,69 @@ const styles = StyleSheet.create({
 
   avatarWrapper: {
     position: 'relative',
-    marginRight: 13,
+    marginRight: 14,
+  },
+
+  avatarRing: {
+    padding: 3,
+    borderRadius: 24,
+    backgroundColor: 'rgba(147, 197, 253, 0.2)',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.35)',
   },
 
   avatar: {
-    width: 66,
-    height: 66,
+    width: 60,
+    height: 60,
     borderRadius: 20,
-    backgroundColor: '#E8F0FF',
+    backgroundColor: '#EFF6FF',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
   },
 
   avatarText: {
-    fontSize: 21,
+    fontSize: 22,
     fontWeight: '800',
-    color: COLORS.navy,
+    color: COLORS.navyDark,
+    letterSpacing: -0.5,
   },
 
   verifiedBadge: {
     position: 'absolute',
-    right: -5,
-    bottom: -4,
+    right: -2,
+    bottom: -2,
     width: 22,
     height: 22,
     borderRadius: 11,
     backgroundColor: COLORS.green,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderWidth: 2.5,
+    borderColor: COLORS.navyDark,
   },
 
   profileDetails: {
     flex: 1,
   },
 
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 7,
+  },
+
   adminBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: 6,
-    gap: 5,
-    marginBottom: 7,
+    backgroundColor: 'rgba(59, 130, 246, 0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(147, 197, 253, 0.25)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 7,
+    gap: 4,
   },
 
   adminBadgeText: {
@@ -481,68 +485,35 @@ const styles = StyleSheet.create({
   },
 
   profileName: {
-    fontSize: 17,
+    fontSize: 20,
     fontWeight: '800',
     color: COLORS.white,
+    letterSpacing: -0.3,
   },
 
   profileRole: {
-    fontSize: 12,
+    fontSize: 12.5,
     color: '#CBD5E1',
-    marginTop: 4,
-  },
-
-  editIcon: {
-    width: 31,
-    height: 31,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255,255,255,0.13)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-start',
-  },
-
-  heroDivider: {
-    height: 1,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    marginVertical: 16,
-  },
-
-  heroFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-
-  heroFooterItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    flexShrink: 1,
-  },
-
-  heroFooterText: {
-    fontSize: 11,
-    color: '#E2E8F0',
-    fontWeight: '600',
+    fontWeight: '500',
+    marginTop: 2,
   },
 
   accountStatus: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(16,185,129,0.15)',
-    paddingHorizontal: 9,
-    paddingVertical: 6,
+    gap: 5,
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(52, 211, 153, 0.25)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 20,
   },
 
   statusDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
     backgroundColor: '#34D399',
   },
 
@@ -550,6 +521,48 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#A7F3D0',
     fontWeight: '700',
+  },
+
+  heroMetaBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 13,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    marginTop: 16,
+    gap: 10,
+  },
+
+  heroMetaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    flexShrink: 1,
+  },
+
+  heroMetaIcon: {
+    width: 24,
+    height: 24,
+    borderRadius: 7,
+    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  heroMetaText: {
+    fontSize: 11.5,
+    color: '#E2E8F0',
+    fontWeight: '600',
+    flexShrink: 1,
+  },
+
+  heroMetaDivider: {
+    width: 1,
+    height: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
   },
 
   // SECTION INTRO
@@ -660,45 +673,6 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     paddingVertical: 0,
     paddingHorizontal: 7,
-  },
-
-  // SECURITY CARD
-
-  securityCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#EFF6FF',
-    borderWidth: 1,
-    borderColor: '#DBEAFE',
-    padding: 14,
-    borderRadius: 14,
-    marginBottom: 20,
-  },
-
-  securityIcon: {
-    width: 39,
-    height: 39,
-    borderRadius: 12,
-    backgroundColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 11,
-  },
-
-  securityTextWrap: {
-    flex: 1,
-  },
-
-  securityTitle: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: COLORS.navy,
-  },
-
-  securitySubtitle: {
-    fontSize: 10,
-    color: COLORS.secondary,
-    marginTop: 4,
   },
 
   // SAVE BUTTON

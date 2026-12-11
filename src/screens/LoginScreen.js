@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+
 import {
   View,
   Text,
@@ -11,7 +12,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Keyboard,
 } from 'react-native';
+
 import {
   Mail,
   Lock,
@@ -32,7 +35,10 @@ export default function LoginScreen({ navigation }) {
   const [showPassword, setShowPassword] = useState(false);
   const [focusedInput, setFocusedInput] = useState(null);
 
+  const passwordRef = useRef(null);
+
   const handleLogin = () => {
+    Keyboard.dismiss();
     navigation.replace('Main');
   };
 
@@ -46,9 +52,9 @@ export default function LoginScreen({ navigation }) {
   return (
     <View style={styles.screen}>
       <StatusBar
-        translucent
-        backgroundColor="transparent"
+        backgroundColor={NAVY}
         barStyle="light-content"
+        translucent={false}
       />
 
       <KeyboardAvoidingView
@@ -56,12 +62,14 @@ export default function LoginScreen({ navigation }) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
+          style={styles.scrollView}
           contentContainerStyle={styles.scrollContainer}
-          keyboardShouldPersistTaps="handled"
+          keyboardShouldPersistTaps="always"
+          keyboardDismissMode="none"
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          {/* Full-Top Navy Header */}
+          {/* HEADER */}
           <View style={styles.topBanner}>
             <View style={styles.decorativeCircleTop} />
             <View style={styles.decorativeCircleBottom} />
@@ -77,25 +85,28 @@ export default function LoginScreen({ navigation }) {
             <Text style={styles.bannerTitle}>GREATER BINGHAMTON FC</Text>
 
             <View style={styles.badgeContainer}>
-              <ShieldCheck size={13} color="#93C5FD" strokeWidth={2.2} />
+              <ShieldCheck size={13} color="#93C5FD" />
+
               <Text style={styles.bannerSubtitle}>
                 OFFICIAL CLUB & COMPLEX PORTAL
               </Text>
             </View>
           </View>
 
-          {/* Elevated Floating Login Card */}
+          {/* LOGIN CARD */}
           <View style={styles.loginCard}>
             <View style={styles.headingContainer}>
               <Text style={styles.heading}>Welcome Back</Text>
+
               <Text style={styles.subHeading}>
                 Sign in with your club credentials to access your dashboard
               </Text>
             </View>
 
-            {/* Email Input */}
+            {/* EMAIL */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Email Address</Text>
+
               <View
                 style={[
                   styles.inputWrapper,
@@ -105,32 +116,32 @@ export default function LoginScreen({ navigation }) {
                 <Mail
                   size={18}
                   color={focusedInput === 'email' ? NAVY : '#8A99AD'}
-                  strokeWidth={2}
                   style={styles.inputIcon}
                 />
+
                 <TextInput
                   style={styles.input}
                   placeholder="name@gbfc.com"
                   placeholderTextColor="#9AA5B5"
                   value={email}
                   onChangeText={setEmail}
-                  onFocus={() => setFocusedInput('email')}
-                  onBlur={() => setFocusedInput(null)}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
+                  showSoftInputOnFocus={true}
+                  returnKeyType="next"
                 />
               </View>
             </View>
 
-            {/* Password Input */}
+            {/* PASSWORD */}
             <View style={styles.inputGroup}>
               <View style={styles.labelRow}>
                 <Text style={styles.label}>Password</Text>
+
                 <TouchableOpacity
                   onPress={handleForgotPassword}
                   activeOpacity={0.7}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 >
                   <Text style={styles.forgotText}>Forgot Password?</Text>
                 </TouchableOpacity>
@@ -145,48 +156,50 @@ export default function LoginScreen({ navigation }) {
                 <Lock
                   size={18}
                   color={focusedInput === 'password' ? NAVY : '#8A99AD'}
-                  strokeWidth={2}
                   style={styles.inputIcon}
                 />
+
                 <TextInput
+                  ref={passwordRef}
                   style={styles.input}
                   placeholder="Enter your password"
                   placeholderTextColor="#9AA5B5"
                   value={password}
                   onChangeText={setPassword}
-                  onFocus={() => setFocusedInput('password')}
-                  onBlur={() => setFocusedInput(null)}
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
+                  autoCorrect={false}
+                  showSoftInputOnFocus={true}
+                  returnKeyType="done"
                 />
 
                 <TouchableOpacity
+                  style={styles.eyeButton}
                   onPress={() => setShowPassword(!showPassword)}
                   activeOpacity={0.7}
-                  style={styles.eyeButton}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
                   {showPassword ? (
-                    <EyeOff size={18} color="#64748B" strokeWidth={2} />
+                    <EyeOff size={18} color="#64748B" />
                   ) : (
-                    <Eye size={18} color="#64748B" strokeWidth={2} />
+                    <Eye size={18} color="#64748B" />
                   )}
                 </TouchableOpacity>
               </View>
             </View>
 
-            {/* Login CTA Button */}
+            {/* LOGIN BUTTON */}
             <TouchableOpacity
               style={styles.loginButton}
               onPress={handleLogin}
               activeOpacity={0.88}
             >
               <Text style={styles.loginButtonText}>SIGN IN</Text>
-              <ArrowRight size={18} color="#FFFFFF" strokeWidth={2.5} />
+
+              <ArrowRight size={18} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
 
-          {/* Footer */}
+          {/* FOOTER */}
           <View style={styles.footerContainer}>
             <Text style={styles.footer}>
               © {new Date().getFullYear()} Greater Binghamton FC • All Rights
@@ -199,10 +212,6 @@ export default function LoginScreen({ navigation }) {
   );
 }
 
-// =====================================
-// STYLES
-// =====================================
-
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -213,18 +222,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  scrollContainer: {
-    flexGrow: 1,
-    backgroundColor: BG_LIGHT,
-    paddingBottom: 28,
+  scrollView: {
+    flex: 1,
   },
 
-  // Top Header
+  scrollContainer: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingBottom: 20,
+    backgroundColor: BG_LIGHT,
+  },
+
+  // HEADER
+
   topBanner: {
     width: '100%',
     backgroundColor: NAVY,
-    paddingTop:
-      Platform.OS === 'ios' ? 75 : (StatusBar.currentHeight || 24) + 28,
+    paddingTop: 90,
     paddingBottom: 82,
     paddingHorizontal: 24,
     borderBottomLeftRadius: 32,
@@ -241,7 +255,7 @@ const styles = StyleSheet.create({
     width: 190,
     height: 190,
     borderRadius: 95,
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: 'rgba(255,255,255,0.04)',
   },
 
   decorativeCircleBottom: {
@@ -251,12 +265,11 @@ const styles = StyleSheet.create({
     width: 210,
     height: 210,
     borderRadius: 105,
-    backgroundColor: 'rgba(255, 255, 255, 0.03)',
+    backgroundColor: 'rgba(255,255,255,0.03)',
   },
 
   logoWrapper: {
     padding: 6,
-    borderRadius: 20,
     marginBottom: 8,
   },
 
@@ -276,7 +289,7 @@ const styles = StyleSheet.create({
   badgeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: 'rgba(255,255,255,0.1)',
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 20,
@@ -291,7 +304,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
 
-  // Floating Card
+  // LOGIN CARD
+
   loginCard: {
     marginTop: -46,
     marginHorizontal: 20,
@@ -303,10 +317,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
     elevation: 8,
     shadowColor: NAVY_DARK,
-    shadowOffset: {
-      width: 0,
-      height: 10,
-    },
+    shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.12,
     shadowRadius: 18,
   },
@@ -319,7 +330,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '800',
     color: NAVY,
-    letterSpacing: -0.3,
     marginBottom: 4,
   },
 
@@ -329,16 +339,10 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 
-  // Inputs
+  // INPUTS
+
   inputGroup: {
     marginBottom: 18,
-  },
-
-  labelRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 7,
   },
 
   label: {
@@ -348,15 +352,21 @@ const styles = StyleSheet.create({
     marginBottom: 7,
   },
 
+  labelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 7,
+  },
+
   forgotText: {
     color: ACCENT_BLUE,
     fontSize: 12.5,
     fontWeight: '700',
-    marginBottom: 7,
   },
 
   inputWrapper: {
-    height: 50,
+    height: 52,
     borderWidth: 1.2,
     borderColor: '#CBD5E1',
     borderRadius: 12,
@@ -369,10 +379,6 @@ const styles = StyleSheet.create({
   inputWrapperFocused: {
     borderColor: NAVY,
     backgroundColor: '#FFFFFF',
-    shadowColor: NAVY,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
     elevation: 2,
   },
 
@@ -382,11 +388,12 @@ const styles = StyleSheet.create({
 
   input: {
     flex: 1,
-    height: '100%',
-    fontSize: 14,
+    height: 50,
+    fontSize: 15,
     fontWeight: '500',
     color: '#0F172A',
     paddingVertical: 0,
+    includeFontPadding: false,
   },
 
   eyeButton: {
@@ -395,7 +402,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  // Button
+  // LOGIN BUTTON
+
   loginButton: {
     height: 52,
     backgroundColor: NAVY,
@@ -406,13 +414,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
     gap: 8,
     elevation: 4,
-    shadowColor: NAVY,
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
   },
 
   loginButtonText: {
@@ -422,16 +423,19 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
   },
 
-  // Footer
+  // FOOTER
+
   footerContainer: {
     alignItems: 'center',
     marginTop: 'auto',
     paddingTop: 24,
+    paddingHorizontal: 12,
   },
 
   footer: {
     color: '#94A3B8',
     fontSize: 11.5,
     fontWeight: '500',
+    textAlign: 'center',
   },
 });
